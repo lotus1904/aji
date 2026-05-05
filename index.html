@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Good Morning Ajitha ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@500;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8365d;
+    --blush: #f7a8bb;
+    --deep: #2d0a14;
+    --gold: #f5c842;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html, body {
+    width:100%; height:100%;
+    font-family:'Lato',sans-serif;
+    background:var(--deep);
+    overflow:hidden;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* ── STARS ── */
+  .stars { position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .star {
+    position:absolute; border-radius:50%;
+    background:white;
+    animation:twinkle var(--d,3s) ease-in-out infinite;
+    opacity:var(--o,.6);
+  }
+  @keyframes twinkle {
+    0%,100%{opacity:var(--o,.6);transform:scale(1);}
+    50%{opacity:.1;transform:scale(.4);}
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page {
+    position:fixed; inset:0; z-index:10;
+    display:none; flex-direction:column;
+    align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .page.active { display:flex; }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(28px);}  to{opacity:1;transform:translateY(0);} }
+  @keyframes popIn    { from{opacity:0;transform:scale(0);}           to{opacity:1;transform:scale(1);} }
+  @keyframes heartbeat{ 0%,100%{transform:scale(1);} 14%{transform:scale(1.18);} 28%{transform:scale(1);} 42%{transform:scale(1.1);} 56%{transform:scale(1);} }
+  @keyframes pulse    { 0%,100%{transform:scale(1);} 50%{transform:scale(1.22);} }
+  @keyframes spin     { to{transform:rotate(360deg);} }
+  @keyframes fall     { 0%{transform:translateY(-50px) rotate(0);opacity:0;} 8%{opacity:1;} 85%{opacity:.8;} 100%{transform:translateY(110vh) rotate(360deg);opacity:0;} }
+  @keyframes wavePulse{ 0%{width:50px;height:50px;opacity:.9;top:calc(50% - 25px);left:calc(50% - 25px);} 100%{width:600px;height:600px;opacity:0;top:calc(50% - 300px);left:calc(50% - 300px);} }
+  @keyframes glow     { from{text-shadow:0 0 20px rgba(245,200,66,.5),0 4px 20px rgba(0,0,0,.4);} to{text-shadow:0 0 60px rgba(245,200,66,1),0 0 100px rgba(245,200,66,.5),0 4px 20px rgba(0,0,0,.4);} }
+  @keyframes glowPink { from{text-shadow:0 0 20px rgba(247,168,187,.4);} to{text-shadow:0 0 50px rgba(247,168,187,1),0 0 90px rgba(247,168,187,.5);} }
+  @keyframes bounce   { from{transform:translateY(0);} to{transform:translateY(-14px);} }
+  @keyframes shake    { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-7px);} 40%{transform:translateX(7px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(4px);} }
+  @keyframes confettiFall { 0%{transform:translateY(0) rotate(0);opacity:1;} 100%{transform:translateY(110vh) rotate(720deg);opacity:0;} }
+  @keyframes sparkPop { 0%,100%{transform:scale(0);opacity:0;} 50%{transform:scale(1);opacity:1;} }
+  @keyframes slideUp  { from{opacity:0;transform:translateY(36px);} to{opacity:1;transform:translateY(0);} }
+
+  /* ═══════════════════════════
+     PAGE 1 — LANDING
+  ═══════════════════════════ */
+  #p1 { background:radial-gradient(ellipse at 50% 40%,#3d0a1c 0%,#1a0508 100%); }
+
+  .p1-inner {
+    position:relative; z-index:5;
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center; padding:32px 24px; gap:0;
+    animation:fadeUp .9s ease both;
+    width:100%; max-width:420px;
+  }
+
+  .p1-hearts { font-size:clamp(2rem,8vw,3rem); margin-bottom:18px; animation:pulse 1.6s ease-in-out infinite; }
+
+  .p1-title {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(2.4rem,9vw,4rem);
+    color:var(--blush);
+    text-shadow:0 0 30px rgba(232,54,93,.7);
+    line-height:1.1; margin-bottom:10px;
+  }
+
+  .p1-name {
+    font-family:'Playfair Display',serif; font-style:italic;
+    font-size:clamp(2.8rem,11vw,5rem);
+    color:var(--gold);
+    animation:glow 2s ease-in-out infinite alternate;
+    margin-bottom:14px; line-height:1;
+  }
+
+  .p1-sub {
+    font-weight:300; letter-spacing:2.5px; text-transform:uppercase;
+    font-size:clamp(.7rem,2.5vw,.85rem);
+    color:rgba(255,255,255,.4);
+    margin-bottom:44px;
+  }
+
+  .start-btn {
+    background:linear-gradient(135deg,var(--rose),#b8154f);
+    border:none; border-radius:60px;
+    padding:clamp(14px,4vw,18px) clamp(32px,10vw,60px);
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1.2rem,5vw,1.6rem);
+    color:white; cursor:pointer; letter-spacing:1px;
+    box-shadow:0 10px 36px rgba(232,54,93,.55);
+    transition:transform .25s ease, box-shadow .25s ease;
+    white-space:nowrap;
+  }
+  .start-btn:active { transform:scale(.95); }
+  .start-btn:hover  { transform:translateY(-3px) scale(1.04); box-shadow:0 18px 50px rgba(232,54,93,.7); }
+
+  /* ═══════════════════════════
+     PAGE 2 — GOOD MORNING
+  ═══════════════════════════ */
+  #p2 { background:radial-gradient(ellipse at 50% 38%,#5c0a1e 0%,#2d0a14 55%,#0d020a 100%); }
+
+  .wave {
+    position:absolute; border:2px solid rgba(232,54,93,.25);
+    border-radius:50%; z-index:1;
+    animation:wavePulse var(--wd,3.5s) ease-out var(--wdel,0s) infinite;
+  }
+
+  .petal {
+    position:absolute; top:-50px; left:var(--lx,50%);
+    font-size:var(--sz,1.2rem); opacity:0; z-index:2;
+    animation:fall var(--dur,7s) ease-in var(--del,0s) infinite;
+  }
+
+  .orbit {
+    position:absolute; z-index:3;
+    top:50%; left:50%;
+    width:var(--ow,260px); height:var(--ow,260px);
+    margin-top:calc(var(--ow,260px) / -2);
+    margin-left:calc(var(--ow,260px) / -2);
+    animation:spin var(--sp,7s) linear infinite;
+  }
+  .orbit.rev { animation-direction:reverse; }
+  .orbit-h {
+    position:absolute; font-size:1rem;
+    top:0; left:50%; transform:translateX(-50%);
+  }
+
+  .sparkle {
+    position:absolute; border-radius:50%; z-index:3;
+    width:var(--sw,5px); height:var(--sw,5px);
+    background:var(--gold); box-shadow:0 0 6px var(--gold);
+    top:var(--ty,50%); left:var(--tx,50%);
+    animation:sparkPop var(--sd,1.5s) ease-in-out var(--sdel,0s) infinite;
+  }
+
+  .p2-inner {
+    position:relative; z-index:5;
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center; gap:4px;
+    padding:20px 24px; width:100%;
+  }
+
+  .big-heart {
+    font-size:clamp(70px,18vw,120px);
+    animation:heartbeat 1.1s ease-in-out infinite, popIn .8s cubic-bezier(.34,1.56,.64,1) both;
+    filter:drop-shadow(0 0 36px rgba(232,54,93,.9)) drop-shadow(0 0 70px rgba(232,54,93,.5));
+    display:block; margin-bottom:8px;
+  }
+
+  .gm-hi {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(2.4rem,10vw,5rem);
+    color:var(--gold); line-height:1;
+    animation:glow 2s ease-in-out infinite alternate, slideUp .9s .4s cubic-bezier(.34,1.56,.64,1) both;
+    display:block;
+  }
+  .gm-name {
+    font-family:'Playfair Display',serif; font-style:italic;
+    font-size:clamp(1.8rem,8vw,3.8rem); color:var(--blush);
+    animation:glowPink 2.5s ease-in-out infinite alternate, slideUp .9s .7s cubic-bezier(.34,1.56,.64,1) both;
+    display:block;
+  }
+  .gm-morning {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1.5rem,6vw,2.8rem); color:white;
+    animation:slideUp .9s 1s cubic-bezier(.34,1.56,.64,1) both;
+    display:block; margin-top:4px;
+  }
+  .gm-sub {
+    font-weight:300; letter-spacing:2px; text-transform:uppercase;
+    font-size:clamp(.7rem,2.2vw,.85rem); color:rgba(255,255,255,.4);
+    margin-top:12px; animation:slideUp .9s 1.4s both;
+  }
+
+  .next-btn {
+    margin-top:28px;
+    background:linear-gradient(135deg,var(--rose),#b8154f);
+    border:none; border-radius:60px;
+    padding:clamp(12px,3.5vw,16px) clamp(24px,8vw,48px);
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1rem,4.5vw,1.3rem); color:white; cursor:pointer;
+    box-shadow:0 8px 32px rgba(232,54,93,.5);
+    animation:slideUp .9s 1.8s both;
+    transition:transform .25s ease;
+    white-space:nowrap;
+  }
+  .next-btn:active { transform:scale(.95); }
+  .next-btn:hover  { transform:translateY(-3px) scale(1.04); }
+
+  /* ═══════════════════════════
+     PAGE 3 — DO YOU LOVE ME
+  ═══════════════════════════ */
+  #p3 { background:radial-gradient(ellipse at 50% 40%,#1a0a2e 0%,#0d0514 60%,#050208 100%); }
+
+  /* Layout: fixed top section (question) + fixed bottom section (buttons+msg) */
+  .q-top {
+    position:relative; z-index:5;
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center; padding:24px 20px 0;
+    /* takes up top portion, never overlaps buttons */
+    width:100%;
+    flex:0 0 auto;
+  }
+
+  .q-emoji {
+    font-size:clamp(2.8rem,11vw,4.5rem);
+    animation:bounce .8s ease-in-out infinite alternate;
+    margin-bottom:10px; line-height:1;
+  }
+  .q-title {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1.5rem,5.5vw,2.8rem); color:var(--blush);
+    text-shadow:0 0 28px rgba(247,168,187,.65);
+    line-height:1.25; padding:0 16px;
+    max-width:480px;
+  }
+  .q-name-hl { color:var(--gold); text-shadow:0 0 18px rgba(245,200,66,.85); }
+  .q-sub {
+    font-weight:300; letter-spacing:2px; text-transform:uppercase;
+    font-size:clamp(.65rem,2.2vw,.8rem); color:rgba(255,255,255,.4);
+    margin-top:8px;
+  }
+
+  /* Spacer grows to push buttons down */
+  .q-spacer { flex:1; min-height:12px; max-height:40px; }
+
+  /* Funny message sits ABOVE the button row, always */
+  .funny-wrap {
+    position:relative; z-index:5;
+    min-height:clamp(36px,10vw,50px);
+    display:flex; align-items:center; justify-content:center;
+    padding:0 20px; width:100%;
+  }
+  .funny-msg {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(.95rem,3.8vw,1.25rem); color:var(--gold);
+    text-shadow:0 0 18px rgba(245,200,66,.55);
+    text-align:center; opacity:0; transition:opacity .3s ease;
+    max-width:340px; line-height:1.3;
+  }
+
+  /* Button row — sits at bottom, inside an overflow-safe container */
+  .btn-zone {
+    position:relative; z-index:5;
+    width:100%; padding:0 24px clamp(20px,6vw,36px);
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    flex:0 0 auto;
+  }
+
+  /* YES button wrapper — transform happens here so layout space is preserved */
+  .yes-wrap {
+    display:flex; justify-content:center; align-items:center;
+    width:100%;
+    /* reserve enough height so growing YES won't shift content above */
+    height:clamp(70px,16vw,90px);
+  }
+  .yes-btn {
+    background:linear-gradient(135deg,#27ae60,#1a7a42);
+    border:none; border-radius:60px;
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1.2rem,5vw,1.5rem); color:white; cursor:pointer;
+    padding:clamp(14px,4vw,18px) clamp(40px,12vw,64px);
+    box-shadow:0 8px 32px rgba(39,174,96,.5);
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s ease;
+    letter-spacing:1px;
+    /* transform-origin center so it grows inward */
+    transform-origin:center center;
+  }
+  .yes-btn:active { filter:brightness(1.15); }
+
+  /* NO button wrapper — lets it translate without shifting siblings */
+  .no-wrap {
+    position:relative;
+    display:flex; justify-content:center; align-items:center;
+    height:clamp(50px,12vw,64px); width:100%;
+  }
+  .no-btn {
+    background:rgba(255,255,255,.07);
+    border:1.5px solid rgba(255,255,255,.2); border-radius:60px;
+    font-family:'Lato',sans-serif;
+    font-size:clamp(.85rem,3.5vw,1rem); color:rgba(255,255,255,.6);
+    cursor:pointer;
+    padding:clamp(11px,3vw,14px) clamp(28px,9vw,44px);
+    transition:transform .3s ease, opacity .3s ease;
+    position:relative;
+  }
+  .no-badge {
+    position:absolute; top:-9px; right:-9px;
+    background:var(--rose); color:white;
+    font-size:.65rem; font-weight:700; border-radius:50%;
+    width:21px; height:21px;
+    display:none; align-items:center; justify-content:center;
+    box-shadow:0 2px 8px rgba(232,54,93,.6);
+  }
+
+  /* ═══════════════════════════
+     PAGE 4 — SHE SAID YES!
+  ═══════════════════════════ */
+  #p4 { background:radial-gradient(ellipse at 50% 40%,#5c0a1e 0%,#2d0a14 55%,#0d020a 100%); }
+
+  .confetti-wrap { position:absolute; inset:0; pointer-events:none; z-index:1; }
+  .cp {
+    position:absolute; border-radius:var(--cr,2px);
+    width:var(--cw,10px); height:var(--ch,10px);
+    background:var(--cc,#e8365d); left:var(--clx,50%); top:-20px;
+    animation:confettiFall var(--cd,3s) ease-in var(--cdel,0s) infinite; opacity:0;
+  }
+  .yes-petal {
+    position:absolute; top:-50px; left:var(--ylx,50%);
+    font-size:var(--ysz,1.3rem); opacity:0; z-index:2;
+    animation:fall var(--ydur,5s) ease-in var(--ydel,0s) infinite;
+  }
+
+  .p4-inner {
+    position:relative; z-index:5;
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center; gap:8px; padding:24px;
+    width:100%; max-width:480px;
+  }
+  .yes-big-heart {
+    font-size:clamp(70px,16vw,110px);
+    animation:heartbeat .9s ease-in-out infinite, popIn .7s cubic-bezier(.34,1.56,.64,1) both;
+    filter:drop-shadow(0 0 44px rgba(232,54,93,1)) drop-shadow(0 0 90px rgba(232,54,93,.6));
+  }
+  .yes-title {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(2rem,8vw,4.5rem); color:var(--gold);
+    animation:glow 1.5s ease-in-out infinite alternate, slideUp .8s .3s both;
+  }
+  .yes-subtitle {
+    font-family:'Playfair Display',serif; font-style:italic;
+    font-size:clamp(1rem,3.8vw,1.7rem); color:var(--blush);
+    animation:slideUp .8s .6s both; line-height:1.4;
+    padding:0 10px;
+  }
+  .yes-sub2 {
+    font-weight:300; letter-spacing:2.5px; text-transform:uppercase;
+    font-size:clamp(.65rem,2.2vw,.85rem); color:rgba(255,255,255,.4);
+    margin-top:8px; animation:slideUp .8s 1s both;
+  }
+  .restart-btn {
+    margin-top:24px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
+    border-radius:50px; padding:10px 28px; color:rgba(255,255,255,.5);
+    font-size:.78rem; letter-spacing:2px; text-transform:uppercase;
+    cursor:pointer; transition:all .3s ease; animation:slideUp 1s 1.5s both;
+  }
+  .restart-btn:hover { background:rgba(255,255,255,.15); color:white; }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- ══════════════════════
+     PAGE 1 — LANDING
+══════════════════════ -->
+<div class="page active" id="p1">
+  <div class="p1-inner">
+    <div class="p1-hearts">💕✨💕</div>
+    <h1 class="p1-title">Good Morning,</h1>
+    <div class="p1-name">Ajitha 🌸</div>
+    <p class="p1-sub">a little something for you</p>
+    <button class="start-btn" onclick="gotoPage('p2')">Let's Start with Love ❤️</button>
+  </div>
+</div>
+
+<!-- ══════════════════════
+     PAGE 2 — GOOD MORNING
+══════════════════════ -->
+<div class="page" id="p2">
+  <div class="wave" style="--wd:3.5s;--wdel:0s;"></div>
+  <div class="wave" style="--wd:3.5s;--wdel:1.2s;"></div>
+  <div class="wave" style="--wd:3.5s;--wdel:2.4s;"></div>
+  <div id="petals2"></div>
+  <div class="orbit" style="--ow:clamp(160px,40vw,240px);--sp:7s;" id="orb1"></div>
+  <div class="orbit rev" style="--ow:clamp(210px,52vw,310px);--sp:11s;" id="orb2"></div>
+  <div id="sparks2"></div>
+
+  <div class="p2-inner">
+    <span class="big-heart">❤️</span>
+    <div>
+      <span class="gm-hi">Hi</span>
+      <span class="gm-name">Ajitha</span>
+      <span class="gm-morning">Good Morning 🌸</span>
+    </div>
+    <p class="gm-sub">Wishing you a beautiful day</p>
+    <button class="next-btn" onclick="showQuestion()">I have a question for you 👀</button>
+  </div>
+</div>
+
+<!-- ══════════════════════
+     PAGE 3 — DO YOU LOVE ME?
+══════════════════════ -->
+<div class="page" id="p3" style="justify-content:space-between; padding-top:clamp(16px,5vw,32px);">
+
+  <!-- TOP: Question (never moves) -->
+  <div class="q-top">
+    <div class="q-emoji" id="qEmoji">🥺</div>
+    <h2 class="q-title" id="qTitle">
+      Do you love me, <span class="q-name-hl">Ajitha</span>?
+    </h2>
+    <p class="q-sub" id="qSub">think carefully...</p>
+  </div>
+
+  <!-- MIDDLE SPACER -->
+  <div class="q-spacer"></div>
+
+  <!-- Funny message — sits ABOVE buttons -->
+  <div class="funny-wrap">
+    <p class="funny-msg" id="funnyMsg"></p>
+  </div>
+
+  <!-- BOTTOM: Buttons (fixed size zone) -->
+  <div class="btn-zone">
+    <div class="yes-wrap">
+      <button class="yes-btn" id="yesBtn" onclick="showYes()">Yes 💖</button>
+    </div>
+    <div class="no-wrap">
+      <button class="no-btn" id="noBtn" onclick="clickedNo()">
+        No 😒
+        <span class="no-badge" id="noBadge"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════
+     PAGE 4 — SHE SAID YES!
+══════════════════════ -->
+<div class="page" id="p4">
+  <div class="confetti-wrap" id="confetti"></div>
+  <div id="yesPetals"></div>
+  <div class="p4-inner">
+    <span class="yes-big-heart">💝</span>
+    <h1 class="yes-title">She said YES!! 🎉</h1>
+    <p class="yes-subtitle" id="yesSubtitle">Ajitha loves me! 😍💘</p>
+    <p class="yes-sub2">Best. Day. Ever. 🌹</p>
+    <button class="restart-btn" onclick="restart()">← Start Over</button>
+  </div>
+</div>
+
+<script>
+  const NAME = 'Ajitha';
+  let noCount = 0;
+
+  /* ── STARS ── */
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 100; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = 1 + Math.random() * 2;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${2+Math.random()*4}s;--o:${0.15+Math.random()*0.75};animation-delay:${Math.random()*5}s`;
+    starsEl.appendChild(s);
+  }
+
+  /* ── PETALS (page 2) ── */
+  const petals2 = document.getElementById('petals2');
+  const petalEmojis = ['❤️','💕','💖','🌹','💗','🌸','💓','✨','🌺','💝'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[i % petalEmojis.length];
+    p.style.cssText = `--sz:${0.8+Math.random()*1.3}rem;--lx:${Math.random()*100}%;--dur:${5+Math.random()*6}s;--del:${Math.random()*5}s`;
+    petals2.appendChild(p);
+  }
+
+  /* ── ORBITS ── */
+  const orb1 = document.getElementById('orb1');
+  const orb2 = document.getElementById('orb2');
+  ['💖','✨','💖','✨','💖','✨'].forEach((e,i) => {
+    const h = document.createElement('div'); h.className = 'orbit-h'; h.textContent = e;
+    h.style.transform = `rotate(${i*60}deg) translateY(calc(var(--ow,-260px) / -2)) rotate(-${i*60}deg)`;
+    orb1.appendChild(h);
+  });
+  ['🌸','💕','🌸','💕'].forEach((e,i) => {
+    const h = document.createElement('div'); h.className = 'orbit-h'; h.textContent = e;
+    h.style.transform = `rotate(${i*90}deg) translateY(calc(var(--ow,-310px) / -2)) rotate(-${i*90}deg)`;
+    orb2.appendChild(h);
+  });
+
+  /* ── SPARKLES ── */
+  const sparks2 = document.getElementById('sparks2');
+  for (let i = 0; i < 14; i++) {
+    const a = (i/14)*360, r = 28;
+    const sp = document.createElement('div'); sp.className = 'sparkle';
+    sp.style.cssText = `--tx:${50+Math.cos(a*Math.PI/180)*r}%;--ty:${50+Math.sin(a*Math.PI/180)*r}%;--sw:${3+Math.random()*4}px;--sd:${1+Math.random()*2}s;--sdel:${Math.random()*2}s`;
+    sparks2.appendChild(sp);
+  }
+
+  /* ── CONFETTI ── */
+  const confettiEl = document.getElementById('confetti');
+  const cColors = ['#e8365d','#f5c842','#f7a8bb','#27ae60','#3498db','#9b59b6','#fff','#ff6b9d'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div'); c.className = 'cp';
+    c.style.cssText = `--clx:${Math.random()*100}%;--cc:${cColors[i%cColors.length]};--cw:${7+Math.random()*12}px;--ch:${7+Math.random()*12}px;--cr:${Math.random()>.5?'50%':'3px'};--cd:${2+Math.random()*4}s;--cdel:${Math.random()*5}s`;
+    confettiEl.appendChild(c);
+  }
+
+  /* ── YES PETALS ── */
+  const yesPetalsEl = document.getElementById('yesPetals');
+  const yEm = ['❤️','💖','🌹','✨','💝','🎉','💕','🌸','🎊','💘'];
+  for (let i = 0; i < 24; i++) {
+    const p = document.createElement('div'); p.className = 'yes-petal';
+    p.textContent = yEm[i % yEm.length];
+    p.style.cssText = `--ysz:${1+Math.random()*1.8}rem;--ylx:${Math.random()*100}%;--ydur:${3+Math.random()*5}s;--ydel:${Math.random()*4}s`;
+    yesPetalsEl.appendChild(p);
+  }
+
+  /* ── PAGE NAVIGATION ── */
+  function gotoPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  /* ── QUESTION DATA ── */
+  const qVariants = [
+    { e:'🥺', q:`Do you love me, <span class="q-name-hl">${NAME}</span>?`,              s:'think carefully...' },
+    { e:'😭', q:`Come on <span class="q-name-hl">${NAME}</span>... REALLY?? 😭`,         s:'the correct answer is YES...' },
+    { e:'🙏', q:`<span class="q-name-hl">${NAME}</span>, I am BEGGING you! 🙏`,           s:'choose wisely...' },
+    { e:'😤', q:`Last chance, <span class="q-name-hl">${NAME}</span>! Do you?? 👀`,       s:'hint: starts with Y, ends with ES' },
+    { e:'💔', q:`<span class="q-name-hl">${NAME}</span>... my heart hurts. Do you? 💔`,   s:'your heart knows...' },
+    { e:'😩', q:`Do you REALLY not love me, <span class="q-name-hl">${NAME}</span>?!`,    s:'there is only ONE right answer...' },
+    { e:'🤧', q:`<span class="q-name-hl">${NAME}</span>, I will wait forever... 🕐`,       s:'still waiting...' },
+    { e:'😂', q:`Let's try this AGAIN, <span class="q-name-hl">${NAME}</span> 😂`,        s:'no pressure... okay LOTS of pressure.' },
+    { e:'🤯', q:`HOW are you still clicking No, <span class="q-name-hl">${NAME}</span>?!`,s:'this is statistically impossible.' },
+    { e:'🫀', q:`<span class="q-name-hl">${NAME}</span>... *shows heartbeat* 💓`,          s:'see what you do to me?' },
+    { e:'👉👈',q:`Sooo <span class="q-name-hl">${NAME}</span>... maybe...? 👉👈`,          s:'just a lil yes would be nice...' },
+    { e:'🥹', q:`<span class="q-name-hl">${NAME}</span> pleaaase... I am so tired 😭`,    s:'say yes and end my suffering.' },
+  ];
+
+  const funnyMsgs = [
+    "😤 Wrong answer! Try the OTHER button!",
+    "🙄 Are you SURE? Your eyes say otherwise...",
+    "😭 My heart is literally breaking rn...",
+    "🐶 Even puppies are begging you to say YES!",
+    "🚨 ALERT: Incorrect button! Please press YES.",
+    "🤡 You think this is a game?! (say yes anyway.)",
+    "😩 I will ask FOREVER. Just so you know.",
+    "📢 The 'No' button is officially broken. Use the other one.",
+    "👀 I see you eyeing the YES button... go on...",
+    "🤧 Each tear is your fault. I've cried 7 so far.",
+    "🌍 The whole world agrees — say YES already!",
+    "💀 Dying. Say yes before it's too late. Urgent.",
+    "🎭 This is your villain arc. Don't do it, Ajitha.",
+    "🛑 STOP. Breathe. Think. YES is the only answer.",
+    "🍕 I'll buy you pizza. Will that help? SAY YES.",
+    "🌈 A rainbow disappears every time you click No.",
+    "🧠 Brain: YES. Heart: YES. You: still clicking No??",
+    "🎻 *sad violin plays* ...because of YOU.",
+    "☕ Have some water, come back, then say YES.",
+    "💫 At this point you're just showing off 😂",
+    "🥺🥺🥺 Triple puppy eyes. My FINAL offer.",
+    "🌹 Every rose petal says YES. Just saying.",
+    "🤖 Even robots know the answer is YES.",
+    "🎪 You've entered the Hall of Shame!",
+    "💘 YES button misses you. It cries at night.",
+    "🙈 I'm not looking... okay I am. PLEASE say yes.",
+    "😂 You've clicked No so many times I lost count!",
+    "🫣 I'm covering my eyes... uncover when you say YES.",
+    "🪄 Magic word: YES. Try it. It works!",
+    "🏳️ Okay I give up... just kidding. SAY. YES. 😤",
+  ];
+
+  /* ── SHOW QUESTION ── */
+  function showQuestion() {
+    noCount = 0;
+    updateQ();
+    document.getElementById('funnyMsg').style.opacity = '0';
+    document.getElementById('noBadge').style.display = 'none';
+    // Reset button states
+    document.getElementById('yesBtn').style.transform = 'scale(1)';
+    document.getElementById('yesBtn').style.boxShadow = '';
+    const nb = document.getElementById('noBtn');
+    nb.style.transform = ''; nb.style.opacity = '1';
+    gotoPage('p3');
+  }
+
+  function updateQ() {
+    const v = qVariants[Math.min(noCount, qVariants.length-1)];
+    document.getElementById('qEmoji').textContent = v.e;
+    document.getElementById('qTitle').innerHTML = v.q;
+    document.getElementById('qSub').textContent = v.s;
+  }
+
+  /* ── NO CLICK ── */
+  function clickedNo() {
+    noCount++;
+    const noBtn  = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const badge  = document.getElementById('noBadge');
+    const msg    = document.getElementById('funnyMsg');
+
+    // Funny message
+    msg.textContent = funnyMsgs[Math.min(noCount-1, funnyMsgs.length-1)];
+    msg.style.opacity = '0';
+    void msg.offsetWidth;
+    msg.style.opacity = '1';
+
+    // Update question
+    updateQ();
+
+    // Badge
+    badge.style.display = 'flex';
+    badge.textContent = noCount;
+
+    // YES grows (up to 2.4x so it stays inside screen)
+    const grow = Math.min(1 + noCount * 0.18, 2.4);
+    yesBtn.style.transform = `scale(${grow})`;
+    yesBtn.style.boxShadow = `0 ${8+noCount*5}px ${32+noCount*10}px rgba(39,174,96,${Math.min(.5+noCount*.05,.9)})`;
+
+    // NO shrinks + fades
+    const shrink = Math.max(1 - noCount * 0.1, 0.28);
+    const fade   = Math.max(1 - noCount * 0.09, 0.18);
+    noBtn.style.opacity = fade;
+
+    if (noCount >= 3) {
+      // Wiggle away — limited range so it stays on screen
+      const maxOff = Math.min(noCount * 16, 110);
+      const rx = (Math.random()-.5) * maxOff * 2;
+      const ry = (Math.random()-.5) * maxOff * .7;
+      noBtn.style.transform = `scale(${shrink}) translate(${rx}px,${ry}px)`;
+    } else {
+      noBtn.style.transform = `scale(${shrink})`;
+    }
+
+    // Shake title
+    const t = document.getElementById('qTitle');
+    t.style.animation = 'none'; void t.offsetWidth;
+    t.style.animation = 'shake .4s ease';
+  }
+
+  /* ── YES CLICKED ── */
+  function showYes() {
+    const line = noCount === 0
+      ? `She said YES without hesitation! 😍💘`
+      : `After ${noCount} "No"${noCount>1?'s':''}, she finally gave in! 😂💘`;
+    document.getElementById('yesSubtitle').textContent = `Ajitha loves me! ${line}`;
+    gotoPage('p4');
+    // Restart animations
+    document.querySelectorAll('.yes-petal,.cp').forEach(p => {
+      p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
+    });
+  }
+
+  /* ── RESTART ── */
+  function restart() {
+    noCount = 0;
+    gotoPage('p1');
+  }
+</script>
+</body>
+</html>
